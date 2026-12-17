@@ -1,0 +1,49 @@
+HOSPITAL APPOINTMENT DESK
+Patient records loaded: 20000
+Appointments loaded: 251
+
+=== Task 1: Linear Search vs Binary Search ===
+Patient records loaded: 20000
+Number of look-ups: 1000
+Linear Search time: 265.539 ms
+Binary Search time: 2.029 ms
+Binary Search speed difference: 130.90x
+Binary Search is faster because it checks the middle record
+and removes half of the remaining records in each step.
+
+=== Task 2: Selection Sort vs Quick Sort ===
+Appointments sorted: 251
+Selection Sort swaps: 245
+Selection Sort time: 5.293 ms
+Quick Sort swaps: 877
+Quick Sort time: 0.372 ms
+First 5 appointments after sorting:
+  APT0001 | Urgency 1 | 2026-12-17 09:00:00 | P001
+  APT0099 | Urgency 1 | 2026-12-17 09:00:00 | P001
+  APT0120 | Urgency 1 | 2026-12-17 09:00:00 | P120
+  APT0240 | Urgency 1 | 2026-12-17 09:00:00 | P240
+  APT0024 | Urgency 1 | 2026-12-17 09:12:00 | P024
+Both sorting methods follow the same urgency and arrival order: True
+
+=== Task 3: Double-Booking Detection ===
+Appointments checked: 251
+Double-booked pairs found: 1
+  Patient P001 | Slot 09:00-10:00: APT0001 and APT0099
+A dictionary checks a patient and slot key quickly.
+A list scan would compare many records and take more time.
+
+=== Task 4: Walk-in Queue and Recent Patient Stack ===
+Walk-in queue size: 3
+Next token to call (FIFO): TOKEN101
+Recent patient history size: 3
+Last patient viewed (LIFO): Patient 300310
+
+=== Task 5: Dynamic Programming vs Greedy ===
+Doctor DOC001 appointments considered: 63
+Dynamic Programming maximum appointments: 10
+Greedy maximum appointments: 10
+DP selected appointment IDs: ['APT0002', 'APT0003', 'APT0135', 'APT0055', 'APT0009', 'APT0085', 'APT0013', 'APT0075', 'APT0115', 'APT0050']
+Greedy selected appointment IDs: ['APT0002', 'APT0003', 'APT0135', 'APT0055', 'APT0009', 'APT0085', 'APT0013', 'APT0075', 'APT0115', 'APT0050']
+Both methods find the maximum count for this activity-selection problem.
+Dynamic Programming checks include and exclude choices for each appointment.
+Greedy selects the next appointment that finishes earliest.

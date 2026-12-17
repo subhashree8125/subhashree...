@@ -1,0 +1,34 @@
+SET 3 – SORTING TRACE (TYPED)
+
+Algorithm: Selection Sort
+Sorting rule: urgency number in ascending order, then arrival time in ascending order.
+Urgency 1 is the highest priority.
+
+Sample appointments before sorting:
+Appointment | Urgency | Arrival
+A101        | 2       | 09:30
+A102        | 1       | 10:00
+A103        | 3       | 09:00
+A104        | 1       | 09:15
+A105        | 2       | 09:00
+
+Pass 1:
+The highest priority is urgency 1. Between A102 and A104, A104 arrived first.
+Swap A101 with A104.
+Order: A104, A102, A103, A101, A105
+
+Pass 2:
+The next highest priority is A102 (urgency 1, 10:00).
+Swap A102 into the second position.
+Order: A104, A102, A103, A101, A105
+
+Pass 3:
+Among the remaining appointments, A105 has urgency 2 and arrived at 09:00.
+Swap A103 with A105.
+Order: A104, A102, A105, A101, A103
+
+Final sorted order:
+A104, A102, A105, A101, A103
+
+This trace shows that urgency is considered first. If two appointments have
+the same urgency, the earlier arrival time is placed first.

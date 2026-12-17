@@ -1,0 +1,24 @@
+SET 1 – SELECTION SORT TRACE (FIRST THREE PASSES)
+
+Example input amounts:
+[120, 450, 200, 600, 300]
+
+The aim is descending order (largest amount first).
+
+Pass 1:
+- Find the largest amount in the full list: 600.
+- Swap 600 with the first value (120).
+- List becomes: [600, 450, 200, 120, 300]
+
+Pass 2:
+- The first value (600) is already in the correct position.
+- Find the largest amount in the remaining list: 450.
+- It is already in the second position.
+- List remains: [600, 450, 200, 120, 300]
+
+Pass 3:
+- Find the largest amount in the remaining list [200, 120, 300]: 300.
+- Swap 300 with 200.
+- List becomes: [600, 450, 300, 120, 200]
+
+Selection Sort places the largest remaining amount into the next position on each pass.

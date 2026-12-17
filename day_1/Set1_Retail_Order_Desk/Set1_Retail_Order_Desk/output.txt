@@ -1,0 +1,68 @@
+RETAIL ORDER DESK
+Total order records loaded: 50000
+
+=== Task 1: Linear Search vs Binary Search ===
+Orders loaded: 50000
+Target order ID: 150000
+Linear Search found order: True
+Linear Search time: 0.003209 seconds
+Binary Search found order: True
+Binary Search time: 0.000009 seconds
+Binary Search speed difference: 376.98x
+Linear Search checks records one by one.
+Binary Search repeatedly halves the sorted search range.
+
+=== Task 2: Sorting Orders by Amount (Descending) ===
+Records used for sorting: 10000
+Selection Sort time: 4.693114 seconds
+Selection Sort comparisons: 49995000
+Selection Sort swaps: 9994
+Merge Sort time: 0.022903 seconds
+Built-in sort time: 0.001439 seconds
+Selection Sort correctly sorted: True
+Merge Sort correctly sorted: True
+Built-in sort correctly sorted: True
+First 5 orders by amount (built-in sort):
+  Order 100521 | Amount 24997.70
+  Order 102419 | Amount 24997.49
+  Order 102890 | Amount 24990.16
+  Order 101565 | Amount 24989.90
+  Order 100726 | Amount 24989.33
+
+=== Task 3: Duplicate Order Detection ===
+Orders checked: 50000
+Duplicate pairs found: 1
+  Customer C00001 | Amount 499.00 | Minute 2026-12-01 09:15 | Orders 100101 and 100102
+A dictionary stores each customer, amount and minute as a key.
+Average lookup is O(1), so all records can be checked in O(n) time.
+
+=== Task 4: Stack and Queue ===
+Own Stack last edited order (undo): 100003
+Built-in list Stack last edited order (undo): 100003
+Own Queue next dispatch order: 100001
+Built-in deque Queue next dispatch order: 100001
+Stack follows LIFO: the last item added is removed first.
+Queue follows FIFO: the first item added is removed first.
+
+=== Task 5: Greedy vs Dynamic Programming ===
+Refund amount: 93
+Denominations: [50, 20, 10, 5, 2, 1]
+Greedy notes/coins: [50, 20, 20, 2, 1]
+Greedy minimum count: 5
+DP notes/coins: [50, 20, 20, 2, 1]
+DP minimum count: 5
+Greedy failure example: amount 6, denominations [4, 3, 1]
+Greedy result: [4, 1, 1] | Number used: 3
+DP result: [3, 3] | Minimum number used: 2
+
+[stderr]
+Spreadsheet runtime warmup failed during python startup
+Traceback (most recent call last):
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py", line 26, in warm_spreadsheet_runtime_on_startup
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 785, in warm_spreadsheet_runtime
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 718, in _warm_feature_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 509, in _warm_drawing_and_image_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/generated/interface/models.py", line 32861, in bring_to_front
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/remote.py", line 764, in __call__
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/client.py", line 175, in call
+artifact_tool.rpc.client.RemoteError: Element ordering requires an owning element collection.

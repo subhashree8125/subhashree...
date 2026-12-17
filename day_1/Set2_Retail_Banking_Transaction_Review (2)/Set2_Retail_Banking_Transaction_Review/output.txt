@@ -1,0 +1,43 @@
+RETAIL BANKING TRANSACTION REVIEW
+Records loaded: 100000
+
+=== Task 1: Binary Search vs Linear Search ===
+Transaction IDs: 100000
+Binary Search comparisons - Best: 1, Average: 15.69, Worst: 17
+Linear Search comparisons for ID 250001: 50001
+Binary Search comparisons for ID 250001: 16
+Binary Search is faster because it halves the search range each step.
+
+=== Task 2: Sort Customer Statement by Posting Date ===
+Customer statement records: 1035
+First 5 sorted transactions (Insertion Sort):
+  250898 | 2026-12-16 09:00:50 | 27767.62
+  213280 | 2026-12-16 09:01:00 | 34965.23
+  223566 | 2026-12-16 09:01:30 | 36766.52
+  296866 | 2026-12-16 09:01:49 | 45448.64
+  251580 | 2026-12-16 09:01:51 | 26107.76
+First 5 sorted transactions (Merge Sort):
+  250898 | 2026-12-16 09:00:50 | 27767.62
+  213280 | 2026-12-16 09:01:00 | 34965.23
+  223566 | 2026-12-16 09:01:30 | 36766.52
+  296866 | 2026-12-16 09:01:49 | 45448.64
+  251580 | 2026-12-16 09:01:51 | 26107.76
+Both sorting results match: True
+Same-timestamp transaction IDs before sorting: [200201, 200202]
+Same-timestamp transaction IDs after sorting:  [200201, 200202]
+Stable sorting keeps transactions with equal timestamps in their original order.
+
+=== Task 3: Duplicate Posting Detection ===
+Duplicate pairs found: 2
+  ACC1001 | 1250.00 | Fresh Mart: 200101 and 200102
+  ACC1002 | 799.00 | City Fuel: 200103 and 200104
+A dictionary is suitable because it checks matching keys in O(1) average time.
+
+=== Task 4: Manual Review Queue and Adjustment Stack ===
+Next manual review (FIFO): TRX200101
+Reverse last adjustment (LIFO): Adjustment 2: Refund correction
+
+=== Task 5: Highest and Lowest Transaction Amount ===
+Divide and Conquer - Lowest: 51.41, Highest: 49999.91
+Brute Force       - Lowest: 51.41, Highest: 49999.91
+Both methods give the same result. Divide and conquer splits the data into smaller parts.

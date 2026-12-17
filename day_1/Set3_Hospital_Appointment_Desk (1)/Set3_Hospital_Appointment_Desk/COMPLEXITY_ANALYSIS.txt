@@ -1,0 +1,90 @@
+SET 3 – HOSPITAL APPOINTMENT DESK
+COMPLEXITY ANALYSIS
+
+Let n mean the number of records or appointments.
+
+TASK 1 – PATIENT SEARCH
+
+Linear Search
+- Best case: O(1) – the patient is the first record.
+- Average case: O(n) – it checks about half the records.
+- Worst case: O(n) – the patient is last or is not found.
+- Space: O(1) – it uses only a loop and a target ID.
+- Reason: It checks patient IDs one by one.
+
+Binary Search
+- Best case: O(1) – the middle patient is found immediately.
+- Average case: O(log n) – half of the remaining records are removed each time.
+- Worst case: O(log n) – it keeps dividing the sorted list until the ID is found or absent.
+- Space: O(1) – it uses low, high and middle positions.
+- Reason: Patient records are sorted by patient ID before searching.
+
+TASK 2 – APPOINTMENT SORTING
+
+Selection Sort
+- Best case: O(n²).
+- Average case: O(n²).
+- Worst case: O(n²).
+- Space: O(n) in this program because a copy of the appointment list is made.
+- Reason: It repeatedly finds the next appointment with the highest priority
+  (urgency number first, then arrival time). It is simple but slow for large lists.
+
+Quick Sort
+- Best case: O(n log n).
+- Average case: O(n log n).
+- Worst case: O(n²) when the pivot repeatedly creates very uneven sections.
+- Space: O(log n) on average for recursive calls; O(n) in the worst case.
+- Reason: It divides the appointment list into smaller parts and sorts them.
+- Swap count in the program counts only actual exchanges of two different positions.
+
+TASK 3 – DOUBLE-BOOKING DETECTION
+
+Dictionary
+- Best case: O(n) to check all appointments.
+- Average case: O(n) to check all appointments.
+- Worst case: O(n²) if many keys have hash collisions.
+- Space: O(n) – appointment keys are stored.
+- Reason: Patient ID, start time and end time are used as a key.
+  A dictionary checks a key in O(1) average time. A list scan for every
+  appointment can take O(n²) time.
+
+TASK 4 – QUEUE AND STACK
+
+Queue (implemented using a Python list)
+- Enqueue: O(1) – add a token at the end.
+- Dequeue: O(n) – removing the first item shifts the remaining items.
+- Space: O(n) – tokens are stored in the queue.
+- Reason: Queue follows FIFO; the first walk-in token is called first.
+
+Stack (implemented using a Python list)
+- Push: O(1) – add a patient to the top.
+- Pop: O(1) – remove the most recently viewed patient.
+- Space: O(n) – viewed patients are stored.
+- Reason: Stack follows LIFO; the most recent patient is removed first.
+
+TASK 5 – MAXIMUM NON-OVERLAPPING APPOINTMENTS
+
+Dynamic Programming
+- Best case: O(n²) in this implementation.
+- Average case: O(n²).
+- Worst case: O(n²).
+- Space: O(n²) because the program stores the selected appointment IDs
+  for each DP position.
+- Reason: For every appointment, it compares including it with excluding it.
+  The goal is to attend the largest number of appointments without overlap.
+
+Greedy Method
+- Best case: O(n) after appointments are sorted by finish time.
+- Average case: O(n) after sorting.
+- Worst case: O(n) after sorting.
+- Space: O(n) for the selected appointment list.
+- Sorting the appointments by finish time takes O(n log n).
+- Reason: It always selects the next appointment that finishes earliest.
+  For the maximum number of non-overlapping appointments, this greedy
+  method is also optimal. The program compares its answer with DP.
+
+Note:
+O(1) means constant time.
+O(n) means the work grows with the number of records.
+O(log n) means the search range is divided in half each time.
+O(n²) means the work can grow roughly with the square of the number of records.

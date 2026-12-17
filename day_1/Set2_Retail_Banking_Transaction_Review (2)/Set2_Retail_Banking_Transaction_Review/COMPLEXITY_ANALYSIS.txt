@@ -1,0 +1,80 @@
+SET 2 – RETAIL BANKING TRANSACTION REVIEW
+COMPLEXITY ANALYSIS
+
+1. SEARCHING
+
+Linear Search
+- Best case: O(1) – the required ID is the first item.
+- Average case: O(n) – it may check about half the list.
+- Worst case: O(n) – the ID is last or is not present.
+- Space: O(1) – it uses only a few extra variables.
+
+Binary Search
+- Best case: O(1) – the middle ID is found in the first comparison.
+- Average case: O(log n) – the search range is halved each time.
+- Worst case: O(log n) – it continues until the ID is found or the range is empty.
+- Space: O(1) – it uses only low, high and middle variables.
+- Reason: Transaction IDs are already sorted, so Binary Search is suitable.
+
+2. SORTING A CUSTOMER STATEMENT
+
+Insertion Sort
+- Best case: O(n) – the statement is already sorted.
+- Average case: O(n²) – items may need to be moved several times.
+- Worst case: O(n²) – the statement is in reverse order.
+- Space: O(n) in this program because a copy of the statement is made.
+- Reason: It is simple and works well for a small customer statement.
+
+Merge Sort
+- Best case: O(n log n).
+- Average case: O(n log n).
+- Worst case: O(n log n).
+- Space: O(n) – extra lists are used while merging.
+- Reason: It is faster for larger statements. This implementation is stable:
+  transactions with the same timestamp keep their original order.
+
+3. DUPLICATE POSTING DETECTION
+
+Dictionary / Hash Map
+- Best case: O(n) for checking all transactions.
+- Average case: O(n) for checking all transactions.
+- Worst case: O(n²) if many keys have hash collisions.
+- Space: O(n) – matching transaction details are stored.
+- Reason: The account, amount and merchant form a key. The program keeps earlier
+  matching transactions for that key and checks whether their posting times
+  are within 60 seconds.
+
+4. QUEUE AND STACK
+
+Queue (using a Python list)
+- Enqueue: O(1) – an item is added at the end.
+- Dequeue: O(n) – pop(0) shifts the remaining list items.
+- Space: O(n) – queued review requests are stored.
+- Reason: A queue follows FIFO; the first review request is handled first.
+
+Stack (using a Python list)
+- Push: O(1) – an item is added at the end.
+- Pop: O(1) – the last item is removed.
+- Space: O(n) – adjustment details are stored.
+- Reason: A stack follows LIFO; the latest adjustment is reversed first.
+
+5. FINDING HIGHEST AND LOWEST AMOUNT
+
+Divide and Conquer
+- Best case: O(n).
+- Average case: O(n).
+- Worst case: O(n).
+- Space: O(log n) for the recursion calls. The function uses start/end positions and does not copy list sections.
+- Reason: The amounts are split into smaller parts and the results are combined. Using start/end positions avoids copying the list.
+
+Brute-Force Scan
+- Best case: O(n).
+- Average case: O(n).
+- Worst case: O(n).
+- Space: O(1) – only the current minimum and maximum are stored.
+- Reason: It checks each amount one by one.
+
+Note:
+n means the number of items in the list.
+O(1) means constant time, O(n) means linear time, and O(log n) means
+the search range is reduced by half at each step.
